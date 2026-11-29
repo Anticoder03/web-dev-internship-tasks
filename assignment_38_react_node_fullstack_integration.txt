@@ -1,0 +1,116 @@
+REACT & NODE.JS FULL-STACK INTEGRATION
+Project: Student Management System — Connect React Frontend to Express Backend
+
+1. OBJECTIVE
+
+Connect the React Student Management frontend to the Node.js, Express, and MongoDB backend developed in previous assignments. Replace mock or local-only data with real API requests and implement a complete authenticated student management workflow.
+
+2. TASK REQUIREMENTS
+
+A. FRONTEND PROJECT SETUP
+[ ] Continue with the React Student Management application from previous React assignments.
+[ ] Configure the backend API base URL using a Vite environment variable.
+[ ] Create a reusable API service module for making HTTP requests.
+[ ] Use fetch or Axios consistently throughout the application.
+[ ] Configure the Express backend to allow requests from the React development server using CORS.
+[ ] Keep frontend and backend environment variables separate.
+[ ] Never expose database credentials or JWT secrets in frontend environment variables.
+
+B. AUTHENTICATION UI
+[ ] Create a registration page with name, email, and password fields.
+[ ] Create a login page with email and password fields.
+[ ] Connect registration to POST /api/auth/register.
+[ ] Connect login to POST /api/auth/login.
+[ ] Display validation errors returned by the backend.
+[ ] Store the authentication token using a considered approach.
+[ ] Create a logout action that clears the client's authentication state.
+[ ] Create a reusable authentication context or equivalent state solution.
+[ ] Display the logged-in user's basic profile information.
+
+C. PROTECTED ROUTES
+[ ] Create a protected-route component for authenticated pages.
+[ ] Redirect unauthenticated users to the login page.
+[ ] Preserve the intended destination when redirecting to login, where practical.
+[ ] Add role-based UI handling for admin-only pages.
+[ ] Do not rely on frontend role checks for security; the backend must enforce authorization.
+[ ] Handle expired or invalid tokens by clearing the authentication state and redirecting the user appropriately.
+
+D. STUDENT MANAGEMENT UI
+[ ] Connect the student list page to GET /api/students.
+[ ] Display student name, email, course, and enrollment year.
+[ ] Connect the student creation form to POST /api/students.
+[ ] Connect the edit form to PUT /api/students/:id.
+[ ] Connect the delete action to DELETE /api/students/:id.
+[ ] Show a confirmation before deleting a student.
+[ ] Refresh or update the displayed list after successful create, update, or delete operations.
+[ ] Display success and error messages for API operations.
+
+E. SEARCH, FILTERING & PAGINATION
+[ ] Connect the search field to the backend search query parameter.
+[ ] Add course and enrollment-year filters.
+[ ] Add sorting controls for supported student fields.
+[ ] Add pagination controls using the backend pagination metadata.
+[ ] Send page, limit, search, filter, and sorting values as query parameters.
+[ ] Reset pagination when search or filters change.
+[ ] Display the total number of matching students.
+[ ] Ensure multiple query parameters work together.
+
+F. API REQUEST STATES & ERROR HANDLING
+[ ] Show a loading indicator while API requests are in progress.
+[ ] Show a useful empty state when no students are available.
+[ ] Show a separate empty state when a search returns no matches.
+[ ] Display readable messages when the backend is unavailable.
+[ ] Prevent duplicate form submissions while a request is processing.
+[ ] Handle HTTP 400, 401, 403, 404, and 500 responses appropriately.
+[ ] Keep API request logic out of presentation components where practical.
+
+G. RESPONSIVE UI & TESTING
+[ ] Make login and registration pages responsive.
+[ ] Ensure the student table or list works on mobile screens.
+[ ] Test the complete registration and login workflow.
+[ ] Test all student CRUD operations from the React interface.
+[ ] Test protected routes with and without a valid token.
+[ ] Test admin-only UI and verify that backend authorization still blocks unauthorized requests.
+[ ] Test search, filters, sorting, and pagination.
+[ ] Test loading, empty, validation, and error states.
+[ ] Verify that the frontend and backend work together without CORS errors.
+
+3. REQUIRED FILE STRUCTURE
+
+student-management-system/
+│
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── ProtectedRoute.jsx
+│   │   │   ├── StudentForm.jsx
+│   │   │   └── StudentList.jsx
+│   │   ├── context/
+│   │   │   └── AuthContext.jsx
+│   │   ├── pages/
+│   │   │   ├── Login.jsx
+│   │   │   ├── Register.jsx
+│   │   │   ├── Dashboard.jsx
+│   │   │   └── Students.jsx
+│   │   ├── services/
+│   │   │   └── api.js
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── .env.example
+│   └── package.json
+│
+├── server/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── models/
+│   │   ├── controllers/
+│   │   ├── routes/
+│   │   ├── middleware/
+│   │   └── app.js
+│   ├── .env.example
+│   ├── package.json
+│   └── server.js
+│
+└── README.md
+
