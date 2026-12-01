@@ -1,0 +1,136 @@
+DAY 39 — MERN STACK DEPLOYMENT & PRODUCTION READINESS
+Project: Student Management System — Deploy the Full-Stack Application
+
+1. OBJECTIVE
+
+Prepare the Student Management System for production and deploy the React frontend and Node.js/Express backend. Configure the production database connection, environment variables, CORS, and API URLs. Verify that the deployed application works end to end.
+
+2. TASK REQUIREMENTS
+
+A. PRODUCTION PREPARATION
+[ ] Review the frontend and backend code for unfinished features and debugging code.
+[ ] Remove unused files, dependencies, and unnecessary console logs.
+[ ] Confirm that all frontend pages and backend API routes work locally.
+[ ] Ensure the frontend uses an environment variable for the backend API base URL.
+[ ] Ensure the backend reads its port, database connection string, and JWT secret from environment variables.
+[ ] Add a suitable production start script to the backend package.json.
+[ ] Run the React production build and fix build errors.
+[ ] Confirm that the backend starts successfully using its production command.
+[ ] Create a production-ready README.md with setup and deployment instructions.
+
+B. DATABASE & ENVIRONMENT CONFIGURATION
+[ ] Use MongoDB Atlas or another suitable hosted MongoDB service for the production database.
+[ ] Create or select a production database and confirm that the backend can connect to it.
+[ ] Configure environment variables in the hosting provider's dashboard.
+[ ] Set the production database connection string securely.
+[ ] Set a strong, unique JWT secret for production.
+[ ] Configure the frontend's production API URL.
+[ ] Configure the backend's allowed frontend origin for CORS.
+[ ] Keep development and production environment values separate.
+[ ] Ensure that .env files and secrets are excluded from Git.
+[ ] Provide .env.example files containing variable names and placeholder values only.
+
+C. DEPLOY THE BACKEND
+[ ] Choose a Node.js-compatible hosting provider.
+[ ] Connect the backend GitHub repository or backend project directory.
+[ ] Configure the correct root directory, build command, and start command.
+[ ] Add the required production environment variables.
+[ ] Deploy the Express backend.
+[ ] Confirm that the server starts without errors.
+[ ] Test the deployed health endpoint, such as /api/health.
+[ ] Copy and document the deployed backend URL.
+[ ] Review deployment logs and resolve startup or database connection issues.
+
+D. DEPLOY THE REACT FRONTEND
+[ ] Choose a static-site hosting provider suitable for a Vite React application.
+[ ] Connect the frontend GitHub repository or frontend project directory.
+[ ] Configure the correct root directory and build command.
+[ ] Configure the production output directory, usually dist for Vite.
+[ ] Set the frontend API base URL to the deployed backend URL.
+[ ] Deploy the React frontend.
+[ ] Open the deployed website and verify that all pages load correctly.
+[ ] Configure SPA fallback or rewrite rules so refreshing a nested route does not return a 404.
+[ ] Confirm that the deployed frontend communicates with the deployed backend.
+
+E. PRODUCTION AUTHENTICATION & SECURITY
+[ ] Test user registration on the deployed application.
+[ ] Test login and JWT-based authentication.
+[ ] Test protected routes with a valid token.
+[ ] Confirm that unauthenticated users cannot access protected backend endpoints.
+[ ] Confirm that normal users cannot access admin-only backend endpoints.
+[ ] Verify that logout clears the client's authentication state.
+[ ] Check that CORS allows the deployed frontend origin and does not unnecessarily allow every origin.
+[ ] Confirm that secrets and database credentials are not exposed in frontend source files or browser requests.
+[ ] If using cookies, configure secure, HttpOnly, SameSite, and credential settings appropriately.
+[ ] If using bearer tokens, review token storage risks and avoid treating localStorage as secure against XSS.
+
+F. END-TO-END PRODUCTION TESTING
+[ ] Register a new user using the deployed frontend.
+[ ] Log in and open the protected dashboard.
+[ ] Create a student record.
+[ ] View the student list and open a student detail or edit view if implemented.
+[ ] Update a student record.
+[ ] Delete a student record after confirmation.
+[ ] Test search, filtering, sorting, and pagination.
+[ ] Refresh a nested frontend route and confirm it still loads.
+[ ] Test invalid form data and verify that useful errors are displayed.
+[ ] Test the application on desktop and mobile screen sizes.
+[ ] Verify that data remains available after refreshing the browser.
+[ ] Check browser developer tools and hosting logs for failed requests or runtime errors.
+
+G. DOCUMENTATION & SUBMISSION
+[ ] Update README.md with the project overview and technology stack.
+[ ] Add local installation and run instructions for frontend and backend.
+[ ] Document required environment variable names without revealing real values.
+[ ] Add the live frontend URL.
+[ ] Add the backend API URL and health-check endpoint.
+[ ] Document the main API routes and authentication requirements.
+[ ] Add screenshots of the deployed application.
+[ ] Push all final code changes to GitHub.
+[ ] Submit the GitHub repository link and live application URL.
+
+3. REQUIRED PROJECT STRUCTURE
+
+student-management-system/
+│
+├── client/
+│   ├── src/
+│   ├── public/
+│   ├── .env.example
+│   ├── package.json
+│   └── vite.config.js
+│
+├── server/
+│   ├── src/
+│   ├── .env.example
+│   ├── package.json
+│   └── server.js
+│
+├── .gitignore
+└── README.md
+
+Keep the existing project structure if it already separates the frontend and backend. Add provider-specific configuration files only when required by the chosen hosting platform.
+
+4. RULES
+
+1. Continue using the Student Management System developed in Day 38.
+2. Deploy the React frontend and Node.js backend as separate services unless the chosen platform supports a suitable combined deployment.
+3. Use a hosted database for the deployed application.
+4. Never commit .env files, database credentials, JWT secrets, or private keys.
+5. Do not place backend secrets in Vite environment variables; frontend variables are visible to users.
+6. Configure CORS for the actual deployed frontend origin.
+7. Use production environment variables rather than hardcoding deployment URLs or secrets.
+8. Do not disable authentication or authorization to make deployment testing easier.
+9. Verify both frontend and backend deployments before submission.
+10. Fix broken API requests, route-refresh errors, and database connection issues.
+11. Keep the GitHub repository organized and include clear setup instructions.
+12. Submit working live URLs, not only screenshots.
+
+5. BONUS CHALLENGE
+
+[ ] Add a custom domain to the frontend deployment.
+[ ] Configure HTTPS and verify that the application uses secure connections.
+[ ] Add a production error page for unexpected frontend errors.
+[ ] Add basic API rate limiting on authentication endpoints.
+[ ] Set up a simple CI workflow using GitHub Actions to run checks or build the frontend on pushes.
+[ ] Add a deployment status or health-check section to the README.
