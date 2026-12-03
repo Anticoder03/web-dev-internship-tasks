@@ -1,0 +1,55 @@
+BACKEND API TESTING & CI/CD WITH GITHUB ACTIONS
+
+PROJECT: Student Management System — Automated Testing and CI Pipeline
+
+A. BACKEND API TESTING
+[ ] Install and configure Jest and Supertest in the Express backend.
+[ ] Write tests for user registration and login.
+[ ] Test JWT authentication and protected routes.
+[ ] Test student CRUD endpoints: create, read, update, and delete.
+[ ] Test invalid input, missing fields, duplicate records, and unauthorized requests.
+[ ] Use a separate test database or an isolated test database configuration.
+[ ] Ensure tests do not modify production data.
+
+B. TEST QUALITY AND ERROR CASES
+[ ] Organize tests into clear test files by feature.
+[ ] Use setup and teardown logic for test data.
+[ ] Check HTTP status codes and response structures.
+[ ] Test that passwords are never returned in API responses.
+[ ] Test that users cannot access resources they are not authorized to manage.
+[ ] Keep secrets and database credentials in environment variables.
+
+C. GITHUB ACTIONS CI PIPELINE
+[ ] Create a GitHub Actions workflow in .github/workflows.
+[ ] Configure the workflow to run on pushes and pull requests.
+[ ] Set up the required Node.js version.
+[ ] Install dependencies using the project's lockfile.
+[ ] Run backend tests automatically.
+[ ] Run the frontend production build.
+[ ] Make the workflow fail when tests or the build fail.
+[ ] Add a workflow status badge to the project README.
+
+D. DOCUMENTATION AND SUBMISSION
+[ ] Update the README with setup instructions and test commands.
+[ ] Document the test database configuration without exposing credentials.
+[ ] Include screenshots or a short report showing successful test results.
+[ ] Include the GitHub Actions workflow run link.
+[ ] Confirm that the deployed application still works after the changes.
+
+3. REQUIRED FILE STRUCTURE
+
+student-management-system/
+├── client/
+│   ├── src/
+│   └── package.json
+├── server/
+│   ├── src/
+│   ├── tests/
+│   ├── package.json
+│   └── .env.example
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── README.md
+└── .gitignore
+
