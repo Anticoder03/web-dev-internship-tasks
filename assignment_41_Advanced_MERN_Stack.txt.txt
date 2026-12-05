@@ -1,0 +1,78 @@
+Advanced MERN Stack: File Uploads, Image Storage & Management
+
+
+The student has already built and deployed a complete Student Management System. Now it's time to add a feature commonly required in real-world applications: file and image uploads.
+
+Project: Student Management System — Profile & Document Management
+
+Topics covered:
+- Multer middleware
+- File uploads using Express.js
+- Image uploads and validation
+- Cloudinary integration
+- React file input and preview
+- Upload progress and loading states
+- Image storage and URL management in MongoDB
+- File deletion and replacement
+- Secure upload handling
+- API testing with Postman
+1. TASK REQUIREMENTS
+A. Backend — File Upload API
+- [ ] Install and configure Multer.
+- [ ] Create a file upload middleware.
+- [ ] Implement an API endpoint for uploading student profile images.
+- [ ] Validate file types and file sizes.
+- [ ] Reject unsupported file formats.
+- [ ] Integrate Cloudinary for cloud image storage.
+- [ ] Save uploaded image URLs in MongoDB.
+- [ ] Implement image replacement and deletion.
+- [ ] Handle upload errors properly.
+B. Frontend — React Integration
+- [ ] Add a profile image upload component.
+- [ ] Allow users to select images from their devices.
+- [ ] Display an image preview before uploading.
+- [ ] Add upload progress and loading indicators.
+- [ ] Display success and error messages.
+- [ ] Show the uploaded image on the student profile.
+- [ ] Allow users to replace or remove profile images.
+C. Student Profile Management
+- [ ] Update the Student model to store profile image URLs.
+- [ ] Display profile images in the student directory.
+- [ ] Display profile images on student detail pages.
+- [ ] Allow authenticated users to update their own profile image.
+- [ ] Ensure users cannot modify another user's profile image without permission.
+D. Security & Testing
+- [ ] Protect upload endpoints using JWT authentication.
+- [ ] Validate uploaded file MIME types and sizes on the server.
+- [ ] Never expose Cloudinary API secrets in frontend code.
+- [ ] Test successful uploads and invalid file uploads.
+- [ ] Test image replacement and deletion.
+- [ ] Handle missing files and unauthorized requests.
+2. REQUIRED FILE STRUCTURE
+student-management-system/
+│
+├── client/
+│   └── src/
+│       ├── components/
+│       │   └── ImageUpload.jsx
+│       ├── pages/
+│       └── services/
+│           └── uploadService.js
+│
+├── server/
+│   └── src/
+│       ├── controllers/
+│       │   └── uploadController.js
+│       ├── middleware/
+│       │   └── uploadMiddleware.js
+│       ├── models/
+│       ├── routes/
+│       │   └── uploadRoutes.js
+│       ├── config/
+│       │   └── cloudinary.js
+│       └── app.js
+│
+├── .env.example
+├── .gitignore
+└── README.md
+
