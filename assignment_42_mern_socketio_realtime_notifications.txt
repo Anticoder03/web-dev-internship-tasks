@@ -1,0 +1,73 @@
+DAY 42 — REAL-TIME FEATURES WITH SOCKET.IO IN MERN
+
+PROJECT: Student Management System — Real-Time Notifications and Updates
+
+A. SOCKET.IO FUNDAMENTALS
+[ ] Understand WebSockets and how they differ from regular HTTP requests.
+[ ] Install and configure Socket.IO on the Express backend.
+[ ] Install the Socket.IO client in the React frontend.
+[ ] Establish and verify a connection between the React client and Express server.
+[ ] Handle client connection and disconnection events.
+[ ] Understand rooms, events, and broadcasting.
+
+B. REAL-TIME STUDENT UPDATES
+[ ] Emit an event when a student record is created.
+[ ] Emit an event when a student record is updated.
+[ ] Emit an event when a student record is deleted.
+[ ] Listen for these events in the React application.
+[ ] Update the student list without refreshing the page.
+[ ] Ensure the UI does not add duplicate records when events are received.
+[ ] Handle reconnection and connection errors.
+
+C. REAL-TIME NOTIFICATION SYSTEM
+[ ] Create a Notification model using Mongoose.
+[ ] Store notification details, recipient, creation date, and read status.
+[ ] Generate notifications when student records are created, updated, or assigned.
+[ ] Send notifications to the appropriate connected user.
+[ ] Build a notification dropdown or notification center in React.
+[ ] Display unread notification counts.
+[ ] Allow users to mark notifications as read.
+[ ] Load previous notifications from the backend when the user opens the application.
+
+D. AUTHENTICATION AND ACCESS CONTROL
+[ ] Authenticate Socket.IO connections using the user's JWT.
+[ ] Associate connected sockets with authenticated user IDs.
+[ ] Use Socket.IO rooms to send user-specific notifications.
+[ ] Ensure users receive only notifications they are authorized to view.
+[ ] Handle expired or invalid tokens.
+[ ] Disconnect or re-authenticate sockets when the user logs out.
+
+E. TESTING AND DOCUMENTATION
+[ ] Test two browser sessions to verify real-time updates.
+[ ] Test notifications for different authenticated users.
+[ ] Test behavior when a user disconnects and reconnects.
+[ ] Test that unread counts update correctly.
+[ ] Document Socket.IO events and their payloads in the README.
+[ ] Add screenshots showing real-time updates and notifications.
+
+3. REQUIRED FILE STRUCTURE
+
+student-management-system/
+├── client/
+│   └── src/
+│       ├── components/
+│       │   ├── NotificationBell.jsx
+│       │   └── NotificationList.jsx
+│       ├── context/
+│       │   └── SocketContext.jsx
+│       └── services/
+│           └── socket.js
+├── server/
+│   └── src/
+│       ├── models/
+│       │   └── Notification.js
+│       ├── sockets/
+│       │   └── notificationSocket.js
+│       ├── services/
+│       │   └── notificationService.js
+│       ├── middleware/
+│       │   └── socketAuth.js
+│       └── app.js
+├── .env.example
+└── README.md
+
