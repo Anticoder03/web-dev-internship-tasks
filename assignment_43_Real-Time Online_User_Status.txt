@@ -1,0 +1,37 @@
+Day 43 — Real-Time Online/Offline User Status
+
+
+Project: Student Management System — User Presence Indicator
+
+A small feature-building task that continues from Day 42's Socket.IO implementation.
+A. Backend — Node.js & Express
+- [ ] Track authenticated user connections using Socket.IO.
+- [ ] Detect user disconnections.
+- [ ] Store online status and last-seen time in MongoDB.
+- [ ] Broadcast status changes to connected users.
+- [ ] Handle multiple browser sessions for the same user.
+B. Frontend — React
+- [ ] Display online/offline indicators beside usernames.
+- [ ] Show last-seen information for offline users.
+- [ ] Update status without refreshing the page.
+- [ ] Clean up Socket.IO event listeners properly.
+C. Testing
+- [ ] Open the application in two browser sessions.
+- [ ] Verify online status after login.
+- [ ] Verify offline status after disconnecting.
+- [ ] Check last-seen information.
+3. REQUIRED FILE STRUCTURE
+client/
+└── src/
+    ├── components/
+    │   └── UserStatus.jsx
+    └── services/
+        └── socket.js
+
+server/
+└── src/
+    ├── sockets/
+    │   └── presenceSocket.js
+    └── models/
+        └── User.js
+
