@@ -1,0 +1,65 @@
+Project: Recipe Book — Full-Stack Application
+
+Today, the student will build a Recipe Book where users can create, browse, update, delete, search, and save their favourite recipes.
+1. TASK REQUIREMENTS
+A. Frontend — React
+- [ ] Create a Home page displaying recipe cards.
+- [ ] Create an Add Recipe form.
+- [ ] Display recipe details on a separate page.
+- [ ] Add Edit and Delete buttons.
+- [ ] Add a search bar to find recipes.
+- [ ] Add category filters (Breakfast, Lunch, Dinner, Desserts).
+- [ ] Create a responsive layout.
+- [ ] Add loading and error states.
+B. Backend — Node.js & Express
+- [ ] Create REST APIs for recipes.
+- [ ] Implement Create, Read, Update and Delete operations.
+- [ ] Create API endpoints for searching recipes.
+- [ ] Implement category-based filtering.
+- [ ] Add input validation.
+- [ ] Handle API errors properly.
+C. Database — MongoDB
+- [ ] Create a Recipe model using Mongoose.
+- [ ] Store recipe title and description.
+- [ ] Store ingredients and their quantities.
+- [ ] Store cooking instructions.
+- [ ] Store preparation and cooking time.
+- [ ] Store recipe category and image URL.
+- [ ] Store creation and update timestamps.
+D. Recipe Features
+- [ ] Allow users to add new recipes.
+- [ ] Allow users to edit existing recipes.
+- [ ] Allow users to delete recipes.
+- [ ] Display complete recipe details.
+- [ ] Search recipes by title.
+- [ ] Filter recipes by category.
+- [ ] Add a Favourite Recipes feature.
+2. REQUIRED FILE STRUCTURE
+recipe-book/
+│
+├── client/
+│   └── src/
+│       ├── components/
+│       │   ├── RecipeCard.jsx
+│       │   ├── RecipeForm.jsx
+│       │   └── Navbar.jsx
+│       ├── pages/
+│       │   ├── Home.jsx
+│       │   ├── AddRecipe.jsx
+│       │   ├── RecipeDetails.jsx
+│       │   └── Favourites.jsx
+│       └── services/
+│           └── recipeService.js
+│
+├── server/
+│   └── src/
+│       ├── models/
+│       │   └── Recipe.js
+│       ├── controllers/
+│       │   └── recipeController.js
+│       ├── routes/
+│       │   └── recipeRoutes.js
+│       └── app.js
+│
+└── README.md
+
